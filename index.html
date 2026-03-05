@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Blog</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f4f4}
+header{background:#222;color:#fff;padding:20px;text-align:center}
+nav{background:#333;padding:10px;text-align:center}
+nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
+.container{max-width:900px;margin:auto;padding:20px}
+.post{background:white;padding:20px;margin-bottom:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.post h2{margin-top:0}
+footer{background:#222;color:white;text-align:center;padding:15px;margin-top:30px}
+button{padding:10px 15px;border:none;background:#0077ff;color:white;border-radius:6px;cursor:pointer}
+textarea,input{width:100%;padding:10px;margin-top:10px;margin-bottom:10px}
+#admin{background:white;padding:20px;border-radius:10px;margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Meu Blog</h1>
+<p>Bem-vindo ao meu site de blogs</p>
+</header>
+
+<nav>
+<a href="#">Início</a>
+<a href="#">Sobre</a>
+<a href="#">Contato</a>
+</nav>
+
+<div class="container">
+
+<div id="admin">
+<h2>Criar Post</h2>
+<input id="titulo" placeholder="Título do post">
+<textarea id="conteudo" placeholder="Escreva o conteúdo..."></textarea>
+<button onclick="criarPost()">Publicar</button>
+</div>
+
+<div id="posts"></div>
+
+</div>
+
+<footer>
+<p>2026 - Meu Blog</p>
+</footer>
+
+<script>
+function criarPost(){
+let titulo=document.getElementById('titulo').value
+let conteudo=document.getElementById('conteudo').value
+
+if(titulo===''||conteudo===''){
+alert('Preencha tudo')
+return
+}
+
+let post=document.createElement('div')
+post.className='post'
+post.innerHTML=`<h2>${titulo}</h2><p>${conteudo}</p>`
+
+document.getElementById('posts').prepend(post)
+
+document.getElementById('titulo').value=''
+document.getElementById('conteudo').value=''
+}
+</script>
+
+</body>
+</html>
